@@ -1,0 +1,2079 @@
+[
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Site Plan Drawing",
+    "level": "Overall",
+    "drawingType": "Advanced Copy",
+    "expectedDate": "2024-03-27",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-03-27",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-04-07",
+        "remark": null
+      },
+      {
+        "revCode": "R2",
+        "revNum": 2,
+        "submittedDate": "2024-09-12",
+        "remark": null
+      },
+      {
+        "revCode": "R3",
+        "revNum": 3,
+        "submittedDate": "2024-09-12",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Centreline Plan",
+    "level": "Overall",
+    "drawingType": "GFC",
+    "expectedDate": "2024-04-07",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-04-07",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-04-08",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Building Elevation Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Facade Details",
+    "sheetNo": null,
+    "title": "Builidng Cross- Section Drawing",
+    "level": "Second Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-06-28",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-06-28",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Finish Floor Plan",
+    "level": "Ground",
+    "drawingType": "Working",
+    "expectedDate": "2024-07-19",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-07-19",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-05-20",
+        "remark": null
+      },
+      {
+        "revCode": "R2",
+        "revNum": 2,
+        "submittedDate": "2024-05-20",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Shell Plan or Penetration Drawing",
+    "level": "First Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-07-31",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-08-06",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-08-24",
+        "remark": null
+      },
+      {
+        "revCode": "R2",
+        "revNum": 2,
+        "submittedDate": "2024-08-24",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Finish Floor Plan",
+    "level": "Second Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-08-06",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-08-10",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-08-24",
+        "remark": null
+      },
+      {
+        "revCode": "R2",
+        "revNum": 2,
+        "submittedDate": "2024-08-24",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Working Drawing",
+    "level": "Third Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-09-20",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Excavation Drawing",
+    "level": "Terrace Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-09-20",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Block Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Staircase Details",
+    "sheetNo": null,
+    "title": "Aluform Layout",
+    "level": "Overall",
+    "drawingType": "GFC",
+    "expectedDate": null,
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-02-19",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-05-20",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Facade Details",
+    "sheetNo": null,
+    "title": "Foundation Plan",
+    "level": "First Floor",
+    "drawingType": "GFC",
+    "expectedDate": "2024-08-26",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-08-19",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-08-24",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Facade Details",
+    "sheetNo": null,
+    "title": "Column Layout Plan",
+    "level": "Second Floor",
+    "drawingType": "GFC",
+    "expectedDate": "2024-08-26",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-08-19",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-08-24",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "AB Column Schedule",
+    "level": "Ground",
+    "drawingType": "GFC",
+    "expectedDate": "2024-09-20",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "Plinth Beam Layout",
+    "level": "First Floor",
+    "drawingType": "Advanced Copy",
+    "expectedDate": "2024-09-21",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "Framing Plan",
+    "level": "Second Floor",
+    "drawingType": "Advanced Copy",
+    "expectedDate": "2024-09-22",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "AB Framing Ground Floor Plan",
+    "level": "Third Floor",
+    "drawingType": "Advanced Copy",
+    "expectedDate": "2024-09-23",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "Podium 1 details- landscape area",
+    "level": "Terrace Floor",
+    "drawingType": "Advanced Copy",
+    "expectedDate": "2024-09-25",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building ground floor footing - Entrance gate and transformer room",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Typical Details",
+    "sheetNo": null,
+    "title": "AB Building - Plinth Beam Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Miscellanious Details",
+    "sheetNo": null,
+    "title": "A-I building Retaining Wall Details",
+    "level": "Ground",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building column and footing details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB Building - 2nd floor to 7th floor Details for review",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building ground floor framing - Entrance gate and transformer room",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "GFC 210112 - AB building - Podium-1 Details.\n Added Annexure and updated as per the RFI.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - 2nd to 35th floor",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "PFA_Ramp details as requested.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "210112- Phase-2 area podium drawings",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building 1st floor framing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - 2nd to 35th floor",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "ULTIMUS - AB building 1st floor framing-COMMENTS",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB Building - 1st Floor Details. ANNEXURE ADDED",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "attached GFC 210112 - Transformer Room Top Slab Details.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "GFC 210112 - Transformer Room and GATE Details-Kindly give approval on revised gate details.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Podium phase-2 details Please find attached details listed as discussed. \n footing and column schedule\n UGWT details\n Framing plan for all level.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Reinforcement Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Engineering Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Excavation Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Site Plan Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Centreline Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Building Elevation Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Facade Details",
+    "sheetNo": null,
+    "title": "Builidng Cross- Section Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Finish Floor Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Shell Plan or Penetration Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Finish Floor Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Working Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Excavation Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Block Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Staircase Details",
+    "sheetNo": null,
+    "title": "Aluform Layout",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Facade Details",
+    "sheetNo": null,
+    "title": "Foundation Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Facade Details",
+    "sheetNo": null,
+    "title": "Column Layout Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "AB Column Schedule",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "Plinth Beam Layout",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "Framing Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "AB Framing Ground Floor Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "Podium 1 details- landscape area",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building ground floor footing - Entrance gate and transformer room",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Typical Details",
+    "sheetNo": null,
+    "title": "AB Building - Plinth Beam Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Miscellanious Details",
+    "sheetNo": null,
+    "title": "A-I building Retaining Wall Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building column and footing details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB Building - 2nd floor to 7th floor Details for review",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building ground floor framing - Entrance gate and transformer room",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "GFC 210112 - AB building - Podium-1 Details.\n Added Annexure and updated as per the RFI.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - 2nd to 35th floor",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "PFA_Ramp details as requested.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "210112- Phase-2 area podium drawings",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building 1st floor framing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - 2nd to 35th floor",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "ULTIMUS - AB building 1st floor framing-COMMENTS",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB Building - 1st Floor Details. ANNEXURE ADDED",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "attached GFC 210112 - Transformer Room Top Slab Details.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "GFC 210112 - Transformer Room and GATE Details-Kindly give approval on revised gate details.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Podium phase-2 details Please find attached details listed as discussed. \n footing and column schedule\n UGWT details\n Framing plan for all level.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Reinforcement Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Engineering Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Architecture",
+    "location": "CD Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Excavation Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Site Plan Drawing",
+    "level": "Overall",
+    "drawingType": "Pending",
+    "expectedDate": "2024-03-27",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-03-27",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-04-07",
+        "remark": null
+      },
+      {
+        "revCode": "R2",
+        "revNum": 2,
+        "submittedDate": "2024-09-12",
+        "remark": "SDF"
+      }
+    ]
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Centreline Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": "2024-04-07",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-04-07",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Building Elevation Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Facade Details",
+    "sheetNo": null,
+    "title": "Builidng Cross- Section Drawing",
+    "level": "Second Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-06-28",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-06-28",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Finish Floor Plan",
+    "level": "Ground",
+    "drawingType": "Working",
+    "expectedDate": "2024-07-19",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-07-19",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Shell Plan or Penetration Drawing",
+    "level": "First Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-07-31",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-08-06",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Finish Floor Plan",
+    "level": "Second Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-08-06",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-08-10",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Working Drawing",
+    "level": "Third Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-09-20",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Brick Marking",
+    "sheetNo": null,
+    "title": "Excavation Drawing",
+    "level": "Terrace Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-09-20",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Block Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Staircase Details",
+    "sheetNo": null,
+    "title": "Aluform Layout",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-02-19",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-05-20",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Facade Details",
+    "sheetNo": null,
+    "title": "Foundation Plan",
+    "level": "First Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-08-26",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-08-19",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-08-24",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Facade Details",
+    "sheetNo": null,
+    "title": "Column Layout Plan",
+    "level": "Second Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-08-26",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-08-19",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-08-24",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "AB Column Schedule",
+    "level": "Ground",
+    "drawingType": "Working",
+    "expectedDate": "2024-09-20",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "Plinth Beam Layout",
+    "level": "First Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-09-21",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "Framing Plan",
+    "level": "Second Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-09-22",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "AB Framing Ground Floor Plan",
+    "level": "Third Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-09-23",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Door & Window Details",
+    "sheetNo": null,
+    "title": "Podium 1 details- landscape area",
+    "level": "Terrace Floor",
+    "drawingType": "Working",
+    "expectedDate": "2024-09-25",
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building ground floor footing - Entrance gate and transformer room",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Typical Details",
+    "sheetNo": null,
+    "title": "AB Building - Plinth Beam Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Miscellanious Details",
+    "sheetNo": null,
+    "title": "A-I building Retaining Wall Details",
+    "level": "Ground",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building column and footing details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB Building - 2nd floor to 7th floor Details for review",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building ground floor framing - Entrance gate and transformer room",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "GFC 210112 - AB building - Podium-1 Details.\n Added Annexure and updated as per the RFI.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - Podium-2 Details",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - 2nd to 35th floor",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "PFA_Ramp details as requested.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "210112- Phase-2 area podium drawings",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building 1st floor framing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB building - 2nd to 35th floor",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "ULTIMUS - AB building 1st floor framing-COMMENTS",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "AB Building - 1st Floor Details. ANNEXURE ADDED",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "attached GFC 210112 - Transformer Room Top Slab Details.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "GFC 210112 - Transformer Room and GATE Details-Kindly give approval on revised gate details.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Podium phase-2 details Please find attached details listed as discussed. \n footing and column schedule\n UGWT details\n Framing plan for all level.",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Reinforcement Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Engineering Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Structure",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Excavation Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Mechanical",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Mechnical + HVAC",
+    "level": "Overall",
+    "drawingType": "Pending",
+    "expectedDate": "2024-03-27",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-03-27",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-04-07",
+        "remark": "tttt"
+      },
+      {
+        "revCode": "R2",
+        "revNum": 2,
+        "submittedDate": "2024-09-12",
+        "remark": "fghj"
+      }
+    ]
+  },
+  {
+    "discipline": "Mechanical",
+    "location": "AB Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Detail Section Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": "2024-04-07",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-04-07",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Electrical",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Electrical Connection Plan, Fixture Plan Outlet Plan,Switches and Lighting Plan",
+    "level": "Overall",
+    "drawingType": "Pending",
+    "expectedDate": "2024-03-27",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-03-27",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-04-07",
+        "remark": "tttt"
+      },
+      {
+        "revCode": "R2",
+        "revNum": 2,
+        "submittedDate": "2024-09-12",
+        "remark": "fghj"
+      }
+    ]
+  },
+  {
+    "discipline": "Electrical",
+    "location": "AB Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Detail Section Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": "2024-04-07",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-04-07",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Plumbing",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Plumbing",
+    "level": "Overall",
+    "drawingType": "Pending",
+    "expectedDate": "2024-03-27",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-03-27",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-04-07",
+        "remark": "tttt"
+      },
+      {
+        "revCode": "R2",
+        "revNum": 2,
+        "submittedDate": "2024-09-12",
+        "remark": "fghj"
+      }
+    ]
+  },
+  {
+    "discipline": "Plumbing",
+    "location": "AB Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Detail Section Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": "2024-04-07",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-04-07",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "FireFighting",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Fire Fighthing",
+    "level": "Overall",
+    "drawingType": "Pending",
+    "expectedDate": "2024-03-27",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-03-27",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-04-07",
+        "remark": "tttt"
+      },
+      {
+        "revCode": "R2",
+        "revNum": 2,
+        "submittedDate": "2024-09-12",
+        "remark": "fghj"
+      }
+    ]
+  },
+  {
+    "discipline": "FireFighting",
+    "location": "AB Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Detail Section Drawing",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": "2024-04-07",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-04-07",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "MEPF",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Coordinated Drawing",
+    "level": "Overall",
+    "drawingType": "Pending",
+    "expectedDate": "2024-03-27",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-03-27",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-04-07",
+        "remark": "tttt"
+      },
+      {
+        "revCode": "R2",
+        "revNum": 2,
+        "submittedDate": "2024-09-12",
+        "remark": "fghj"
+      }
+    ]
+  },
+  {
+    "discipline": "MEPF",
+    "location": "AB Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Installastion Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": "2024-04-07",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-04-07",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Landscape",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Landscape Drawing",
+    "level": "Overall",
+    "drawingType": "Pending",
+    "expectedDate": "2024-03-27",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-03-27",
+        "remark": null
+      },
+      {
+        "revCode": "R1",
+        "revNum": 1,
+        "submittedDate": "2024-04-07",
+        "remark": "tttt"
+      },
+      {
+        "revCode": "R2",
+        "revNum": 2,
+        "submittedDate": "2024-09-12",
+        "remark": "fghj"
+      }
+    ]
+  },
+  {
+    "discipline": "Landscape",
+    "location": "AB Building",
+    "category": "Master Plan",
+    "sheetNo": null,
+    "title": "Site Development Plan",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": "2024-04-07",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-04-07",
+        "remark": null
+      }
+    ]
+  },
+  {
+    "discipline": "Landscape",
+    "location": "AB Building",
+    "category": "Sections & Elevations",
+    "sheetNo": null,
+    "title": "Detail and Sections",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": null,
+    "link": null,
+    "revisions": []
+  },
+  {
+    "discipline": "Landscape",
+    "location": "AB Building",
+    "category": "Technical Detail",
+    "sheetNo": null,
+    "title": "Technical Detail",
+    "level": "Overall",
+    "drawingType": "Working",
+    "expectedDate": "2024-06-28",
+    "link": null,
+    "revisions": [
+      {
+        "revCode": "R0",
+        "revNum": 0,
+        "submittedDate": "2024-06-28",
+        "remark": null
+      }
+    ]
+  }
+]

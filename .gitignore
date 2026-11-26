@@ -1,0 +1,7 @@
+node_modules/
+.next/
+data/dashboard.db
+data/dashboard.db-*
+tsconfig.tsbuildinfo
+*.log
+.DS_Store
