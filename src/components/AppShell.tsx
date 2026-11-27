@@ -16,6 +16,7 @@ import {
   Layers,
   FilePlus2,
   ShieldAlert,
+  FileText,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import type { InputTabKey, Role } from "@/lib/auth";
@@ -40,6 +41,7 @@ function SidebarContent({ children }: { children: React.ReactNode }) {
   const searchParams = useSearchParams();
   const { user, availableRoles, switchRole, filters, setFilters, dashboard, loading, refreshDashboard } = useApp();
 
+  const isPrd = pathname === "/prd";
   const isInputWorkspace = pathname.startsWith("/input") || pathname.startsWith("/admin");
   const pendingCount = Number(dashboard?.pendingApprovalsCount ?? 0);
   const buildings: string[] = dashboard?.filterOptions?.BUILDING ?? ["AB Building", "CD Building", "EF Building", "Master Plan"];
@@ -197,6 +199,28 @@ function SidebarContent({ children }: { children: React.ReactNode }) {
               </div>
             </>
           )}
+
+          <div className="pt-3 mt-3 border-t border-slate-800/80">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2 py-1">
+              Documentation
+            </div>
+            <Link
+              href="/prd"
+              className={`flex items-center justify-between px-3 py-2 rounded-lg text-sm transition ${
+                pathname === "/prd"
+                  ? "bg-blue-600 text-white font-medium shadow-sm"
+                  : "text-slate-300 hover:bg-slate-900 hover:text-white"
+              }`}
+            >
+              <span className="flex items-center gap-2.5">
+                <FileText className="h-4 w-4 text-blue-400" />
+                <span>Master PRD Spec</span>
+              </span>
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-900/80 text-blue-300 border border-blue-700/50">
+                v2.0
+              </span>
+            </Link>
+          </div>
         </nav>
 
         {/* Active Role Switcher */}
@@ -235,16 +259,22 @@ function SidebarContent({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">
-              {isInputWorkspace ? "Input Option Workspace" : "CXO Executive Dashboard (Read-Only)"}
+              {isPrd
+                ? "System Documentation & Specification"
+                : isInputWorkspace
+                ? "Input Option Workspace"
+                : "CXO Executive Dashboard (Read-Only)"}
             </div>
             <div className="text-sm font-semibold text-slate-900">
-              {isInputWorkspace
+              {isPrd
+                ? "Unified Product Requirements Document (PRD v2.0)"
+                : isInputWorkspace
                 ? "Category Inputs, Excel Import/Export, Submitted Records & PM Approvals"
                 : "Portfolio Health · Approved Master Data"}
             </div>
           </div>
 
-          {!isInputWorkspace && (
+          {!isInputWorkspace && !isPrd && (
             <div className="flex flex-wrap items-center gap-2">
               <select
                 aria-label="Filter Building"
