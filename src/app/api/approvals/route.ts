@@ -18,13 +18,13 @@ const ENTITY_TABLE_MAP: Record<string, { table: string; labelCol: string }> = {
 
 export async function GET() {
   try {
-    const db = getDb();
+    const db = await getDb();
     const items: Record<string, unknown>[] = [];
 
     for (const [entityType, meta] of Object.entries(ENTITY_TABLE_MAP)) {
-      const rows = db
-        .prepare(`SELECT *, '${entityType}' AS entity_type FROM ${meta.table} WHERE approval_status != 'Approved' ORDER BY id DESC`)
-        .all() as Record<string, unknown>[];
+      const rows = await db.query<Record<string, unknown>>(
+        `SELECT *, '${entityType}' AS entity_type FROM ${meta.table} WHERE approval_status != 'Approved' ORDER BY id DESC`
+      );
       for (const r of rows) {
         items.push({
           ...r,
@@ -75,30 +75,38 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const db = getDb();
-    const existing = db.prepare(`SELECT * FROM ${meta.table} WHERE id = ?`).get(id) as Record<string, unknown> | undefined;
+    const db = await getDb();
+    const existing = await db.queryOne<Record<string, unknown>>(`SELECT * FROM ${meta.table} WHERE id = ?`, [id]);
     if (!existing) {
       return NextResponse.json({ error: "Submission record not found" }, { status: 404 });
     }
 
     const nowIso = new Date().toISOString();
-    db.prepare(`
-      UPDATE ${meta.table}
-      SET approval_status = ?, pm_comment = ?, reviewed_by = ?, reviewed_at = ?
-      WHERE id = ?
-    `).run(decision, comment || null, user.name, nowIso, id);
+    await db.run(
+      `UPDATE ${meta.table}
+       SET approval_status = ?, pm_comment = ?, reviewed_by = ?, reviewed_at = ?
+       WHERE id = ?`,
+      [decision, comment || null, user.name, nowIso, id]
+    );
 
-    // When PM approves a new drawing, also approve its pending initial revision(s) so it surfaces immediately as Received/Commented on Design Dashboard
     if (entityType === "drawing" && decision === "Approved") {
-      db.prepare(`
-        UPDATE drawing_revisions
-        SET approval_status = 'Approved', pm_comment = ?, reviewed_by = ?, reviewed_at = ?
-        WHERE drawing_id = ? AND approval_status = 'Pending Approval'
-      `).run(comment || null, user.name, nowIso, id);
+      await db.run(
+        `UPDATE drawing_revisions
+         SET approval_status = 'Approved', pm_comment = ?, reviewed_by = ?, reviewed_at = ?
+         WHERE drawing_id = ? AND approval_status = 'Pending Approval'`,
+        [comment || null, user.name, nowIso, id]
+      );
     }
 
     const label = String(existing[meta.labelCol] ?? `#${id}`);
-    logAudit(user.name, user.role, `PM_${decision.toUpperCase().replace(/\s+/g, "_")}`, entityType, label, comment || "Approved without comment");
+    await logAudit(
+      user.name,
+      user.role,
+      `PM_${decision.toUpperCase().replace(/\s+/g, "_")}`,
+      entityType,
+      label,
+      comment || "Approved without comment"
+    );
 
     return NextResponse.json({ ok: true, entityType, id, decision, comment: comment || null });
   } catch (err) {

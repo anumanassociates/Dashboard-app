@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export async function GET(req: NextRequest) {
   try {
     const sp = req.nextUrl.searchParams;
-    const payload = computeDashboardPayload({
+    const payload = await computeDashboardPayload({
       building: sp.get("building") ?? undefined,
       discipline: sp.get("discipline") ?? undefined,
       lookupBucket: sp.get("lookupBucket") ?? undefined,

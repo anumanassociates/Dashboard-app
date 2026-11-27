@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Excel sheet contains 0 data rows" }, { status: 400 });
     }
 
-    const db = getDb();
+    const db = await getDb();
     const initialStatus = user.role === "PM" ? "Approved" : "Pending Approval";
     const reviewedBy = user.role === "PM" ? user.name : null;
     const reviewedAt = user.role === "PM" ? new Date().toISOString() : null;
@@ -81,8 +81,7 @@ export async function POST(req: NextRequest) {
 
     let inserted = 0;
 
-    db.exec("BEGIN");
-    try {
+    await db.transaction(async (tx) => {
       for (const raw of rawRows) {
         if (!raw || typeof raw !== "object") continue;
         const r = normalizeKeys(raw as Record<string, unknown>);
@@ -99,14 +98,12 @@ export async function POST(req: NextRequest) {
           const expectedDate = str(r, "expected_date", "submission_date") || null;
           const link = str(r, "link", "url") || null;
 
-          const res = db
-            .prepare(`
-              INSERT INTO drawings (
-                discipline, location, category, sheet_no, title, level, drawing_type,
-                expected_date, link, created_by, approval_status, reviewed_by, reviewed_at
-              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            `)
-            .run(
+          const drawingId = await tx.insert(
+            `INSERT INTO drawings (
+              discipline, location, category, sheet_no, title, level, drawing_type,
+              expected_date, link, created_by, approval_status, reviewed_by, reviewed_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
               discipline,
               location,
               category,
@@ -119,156 +116,163 @@ export async function POST(req: NextRequest) {
               user.name,
               initialStatus,
               reviewedBy,
-              reviewedAt
-            );
+              reviewedAt,
+            ]
+          );
 
           const revCode = str(r, "rev_code", "revision", "rev");
           if (revCode) {
             const revNum = Number.parseInt(revCode.replace(/[^0-9]/g, ""), 10) || 0;
-            db.prepare(`
-              INSERT INTO drawing_revisions (
+            await tx.run(
+              `INSERT INTO drawing_revisions (
                 drawing_id, rev_code, rev_num, submitted_date, remark,
                 created_by, approval_status, reviewed_by, reviewed_at
-              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-            `).run(
-              Number(res.lastInsertRowid),
-              revCode.toUpperCase(),
-              revNum,
-              str(r, "submitted_date") || todayIso,
-              str(r, "remark", "comment") || null,
-              user.name,
-              initialStatus,
-              reviewedBy,
-              reviewedAt
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+              [
+                drawingId,
+                revCode.toUpperCase(),
+                revNum,
+                str(r, "submitted_date") || todayIso,
+                str(r, "remark", "comment") || null,
+                user.name,
+                initialStatus,
+                reviewedBy,
+                reviewedAt,
+              ]
             );
           }
           inserted++;
         } else if (entityType === "milestones") {
           const milestoneName = str(r, "milestone_name", "milestone", "title");
           if (!milestoneName) continue;
-          db.prepare(`
-            INSERT INTO wbs_milestones (
+          await tx.run(
+            `INSERT INTO wbs_milestones (
               building, discipline, milestone_name, baseline_date, forecast_date, actual_date,
               planned_pct, actual_pct, planned_value, earned_value, is_critical, status,
               updated_by, approval_status, reviewed_by, reviewed_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          `).run(
-            str(r, "building", "location") || "AB Building",
-            str(r, "discipline") || "Structure",
-            milestoneName,
-            str(r, "baseline_date") || todayIso,
-            str(r, "forecast_date", "baseline_date") || todayIso,
-            str(r, "actual_date") || null,
-            num(r, "planned_pct"),
-            num(r, "actual_pct"),
-            num(r, "planned_value", "pv"),
-            num(r, "earned_value", "ev"),
-            str(r, "is_critical").toLowerCase() === "true" || str(r, "is_critical") === "1" ? 1 : 0,
-            str(r, "status") || "In Progress",
-            user.name,
-            initialStatus,
-            reviewedBy,
-            reviewedAt
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              str(r, "building", "location") || "AB Building",
+              str(r, "discipline") || "Structure",
+              milestoneName,
+              str(r, "baseline_date") || todayIso,
+              str(r, "forecast_date", "baseline_date") || todayIso,
+              str(r, "actual_date") || null,
+              num(r, "planned_pct"),
+              num(r, "actual_pct"),
+              num(r, "planned_value", "pv"),
+              num(r, "earned_value", "ev"),
+              str(r, "is_critical").toLowerCase() === "true" || str(r, "is_critical") === "1" ? 1 : 0,
+              str(r, "status") || "In Progress",
+              user.name,
+              initialStatus,
+              reviewedBy,
+              reviewedAt,
+            ]
           );
           inserted++;
         } else if (entityType === "cost_items") {
           const costCode = str(r, "cost_code", "code");
           if (!costCode) continue;
-          db.prepare(`
-            INSERT INTO cost_items (
+          await tx.run(
+            `INSERT INTO cost_items (
               building, cost_code, category, month_label, budget_bac, committed_po,
               certified_ipc, actual_paid, earned_value, updated_by, approval_status, reviewed_by, reviewed_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          `).run(
-            str(r, "building") || "AB Building",
-            costCode,
-            str(r, "category") || "Civil & Structure",
-            str(r, "month_label", "month") || todayIso.slice(0, 7),
-            num(r, "budget_bac", "bac"),
-            num(r, "committed_po", "committed"),
-            num(r, "certified_ipc", "ipc"),
-            num(r, "actual_paid", "actual"),
-            num(r, "earned_value", "ev"),
-            user.name,
-            initialStatus,
-            reviewedBy,
-            reviewedAt
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              str(r, "building") || "AB Building",
+              costCode,
+              str(r, "category") || "Civil & Structure",
+              str(r, "month_label", "month") || todayIso.slice(0, 7),
+              num(r, "budget_bac", "bac"),
+              num(r, "committed_po", "committed"),
+              num(r, "certified_ipc", "ipc"),
+              num(r, "actual_paid", "actual"),
+              num(r, "earned_value", "ev"),
+              user.name,
+              initialStatus,
+              reviewedBy,
+              reviewedAt,
+            ]
           );
           inserted++;
         } else if (entityType === "change_orders") {
           const coNumber = str(r, "co_number", "vo_number", "co_no");
           const title = str(r, "title", "description");
           if (!coNumber || !title) continue;
-          db.prepare(`
-            INSERT INTO change_orders (
+          await tx.run(
+            `INSERT INTO change_orders (
               building, co_number, title, amount, status, submitted_date, reason,
               updated_by, approval_status, reviewed_by, reviewed_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          `).run(
-            str(r, "building") || "AB Building",
-            coNumber,
-            title,
-            num(r, "amount"),
-            str(r, "status") || "Pending",
-            str(r, "submitted_date") || todayIso,
-            str(r, "reason") || null,
-            user.name,
-            initialStatus,
-            reviewedBy,
-            reviewedAt
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              str(r, "building") || "AB Building",
+              coNumber,
+              title,
+              num(r, "amount"),
+              str(r, "status") || "Pending",
+              str(r, "submitted_date") || todayIso,
+              str(r, "reason") || null,
+              user.name,
+              initialStatus,
+              reviewedBy,
+              reviewedAt,
+            ]
           );
           inserted++;
         } else if (entityType === "daily_site_logs") {
           const building = str(r, "building") || "AB Building";
           const trade = str(r, "trade");
           if (!trade) continue;
-          db.prepare(`
-            INSERT INTO daily_site_logs (
+          await tx.run(
+            `INSERT INTO daily_site_logs (
               log_date, building, trade, planned_manpower, actual_manpower,
               equipment_name, equipment_scheduled_hrs, equipment_active_hrs,
               material_issued, material_theoretical, work_summary,
               created_by, approval_status, reviewed_by, reviewed_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          `).run(
-            str(r, "log_date", "date") || todayIso,
-            building,
-            trade,
-            num(r, "planned_manpower"),
-            num(r, "actual_manpower"),
-            str(r, "equipment_name") || null,
-            num(r, "equipment_scheduled_hrs"),
-            num(r, "equipment_active_hrs"),
-            num(r, "material_issued"),
-            num(r, "material_theoretical"),
-            str(r, "work_summary", "summary") || null,
-            user.name,
-            initialStatus,
-            reviewedBy,
-            reviewedAt
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              str(r, "log_date", "date") || todayIso,
+              building,
+              trade,
+              num(r, "planned_manpower"),
+              num(r, "actual_manpower"),
+              str(r, "equipment_name") || null,
+              num(r, "equipment_scheduled_hrs"),
+              num(r, "equipment_active_hrs"),
+              num(r, "material_issued"),
+              num(r, "material_theoretical"),
+              str(r, "work_summary", "summary") || null,
+              user.name,
+              initialStatus,
+              reviewedBy,
+              reviewedAt,
+            ]
           );
           inserted++;
         } else if (entityType === "qaqc_ncrs") {
           const ncrNo = str(r, "ncr_no", "ncr");
           const title = str(r, "title", "description");
           if (!ncrNo || !title) continue;
-          db.prepare(`
-            INSERT INTO qaqc_ncrs (
+          await tx.run(
+            `INSERT INTO qaqc_ncrs (
               building, discipline, ncr_no, title, severity, status, raised_date, rework_cost,
               updated_by, approval_status, reviewed_by, reviewed_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          `).run(
-            str(r, "building") || "AB Building",
-            str(r, "discipline") || "Structure",
-            ncrNo,
-            title,
-            str(r, "severity") || "Major",
-            str(r, "status") || "Open",
-            str(r, "raised_date", "date") || todayIso,
-            num(r, "rework_cost"),
-            user.name,
-            initialStatus,
-            reviewedBy,
-            reviewedAt
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              str(r, "building") || "AB Building",
+              str(r, "discipline") || "Structure",
+              ncrNo,
+              title,
+              str(r, "severity") || "Major",
+              str(r, "status") || "Open",
+              str(r, "raised_date", "date") || todayIso,
+              num(r, "rework_cost"),
+              user.name,
+              initialStatus,
+              reviewedBy,
+              reviewedAt,
+            ]
           );
           inserted++;
         } else if (entityType === "qaqc_inspections") {
@@ -276,58 +280,56 @@ export async function POST(req: NextRequest) {
           const discipline = str(r, "discipline") || "Structure";
           const total = num(r, "total_inspections", "total");
           if (total <= 0) continue;
-          db.prepare(`
-            INSERT INTO qaqc_inspections (
+          await tx.run(
+            `INSERT INTO qaqc_inspections (
               building, discipline, inspection_date, total_inspections, first_pass_approved,
               snags_raised, snags_closed, updated_by, approval_status, reviewed_by, reviewed_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          `).run(
-            building,
-            discipline,
-            str(r, "inspection_date", "date") || todayIso,
-            total,
-            num(r, "first_pass_approved"),
-            num(r, "snags_raised"),
-            num(r, "snags_closed"),
-            user.name,
-            initialStatus,
-            reviewedBy,
-            reviewedAt
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              building,
+              discipline,
+              str(r, "inspection_date", "date") || todayIso,
+              total,
+              num(r, "first_pass_approved"),
+              num(r, "snags_raised"),
+              num(r, "snags_closed"),
+              user.name,
+              initialStatus,
+              reviewedBy,
+              reviewedAt,
+            ]
           );
           inserted++;
         } else if (entityType === "hse_logs") {
           const building = str(r, "building") || "AB Building";
           const manHours = num(r, "man_hours", "safe_man_hours");
           if (manHours <= 0 && !str(r, "log_date", "date")) continue;
-          db.prepare(`
-            INSERT INTO hse_logs (
+          await tx.run(
+            `INSERT INTO hse_logs (
               building, log_date, man_hours, lti_count, recordable_count, near_misses,
               unsafe_acts_raised, unsafe_acts_closed, permit_compliance_pct,
               updated_by, approval_status, reviewed_by, reviewed_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          `).run(
-            building,
-            str(r, "log_date", "date") || todayIso,
-            manHours,
-            num(r, "lti_count", "lti"),
-            num(r, "recordable_count"),
-            num(r, "near_misses"),
-            num(r, "unsafe_acts_raised"),
-            num(r, "unsafe_acts_closed"),
-            num(r, "permit_compliance_pct", "ptw_pct") || 100,
-            user.name,
-            initialStatus,
-            reviewedBy,
-            reviewedAt
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              building,
+              str(r, "log_date", "date") || todayIso,
+              manHours,
+              num(r, "lti_count", "lti"),
+              num(r, "recordable_count"),
+              num(r, "near_misses"),
+              num(r, "unsafe_acts_raised"),
+              num(r, "unsafe_acts_closed"),
+              num(r, "permit_compliance_pct", "ptw_pct") || 100,
+              user.name,
+              initialStatus,
+              reviewedBy,
+              reviewedAt,
+            ]
           );
           inserted++;
         }
       }
-      db.exec("COMMIT");
-    } catch (err) {
-      db.exec("ROLLBACK");
-      throw err;
-    }
+    });
 
     if (inserted === 0) {
       return NextResponse.json(
@@ -336,7 +338,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    logAudit(user.name, user.role, "EXCEL_IMPORT", entityType, `${inserted} row(s)`, `Imported via Excel (${initialStatus})`);
+    await logAudit(user.name, user.role, "EXCEL_IMPORT", entityType, `${inserted} row(s)`, `Imported via Excel (${initialStatus})`);
     return NextResponse.json({ ok: true, inserted, approval_status: initialStatus });
   } catch (err) {
     return NextResponse.json(

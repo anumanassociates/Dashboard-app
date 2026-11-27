@@ -14,10 +14,23 @@ const ORDER_BY_APPROVAL = `
 
 export async function GET() {
   try {
-    const db = getDb();
+    const db = await getDb();
 
-    const drawings = db
-      .prepare(`
+    const [
+      drawings,
+      revisions,
+      milestones,
+      costItems,
+      changeOrders,
+      dailyLogs,
+      ncrs,
+      inspections,
+      hseLogs,
+      auditLogs,
+      lookupRows,
+      pendingApprovalsCount,
+    ] = await Promise.all([
+      db.query(`
         SELECT d.*,
           (SELECT r.rev_code FROM drawing_revisions r WHERE r.drawing_id = d.id ORDER BY r.rev_num DESC, r.id DESC LIMIT 1) AS latest_rev,
           (SELECT r.submitted_date FROM drawing_revisions r WHERE r.drawing_id = d.id ORDER BY r.rev_num DESC, r.id DESC LIMIT 1) AS latest_date,
@@ -28,11 +41,8 @@ export async function GET() {
           WHEN 'Pending Approval' THEN 1
           WHEN 'Rejected' THEN 2
           ELSE 3 END, d.id DESC
-      `)
-      .all();
-
-    const revisions = db
-      .prepare(`
+      `),
+      db.query(`
         SELECT r.*, d.title AS drawing_title, d.sheet_no, d.discipline, d.location
         FROM drawing_revisions r
         JOIN drawings d ON d.id = r.drawing_id
@@ -41,21 +51,21 @@ export async function GET() {
           WHEN 'Pending Approval' THEN 1
           WHEN 'Rejected' THEN 2
           ELSE 3 END, r.id DESC
-      `)
-      .all();
+      `),
+      db.query(`SELECT * FROM wbs_milestones ${ORDER_BY_APPROVAL}`),
+      db.query(`SELECT * FROM cost_items ${ORDER_BY_APPROVAL}`),
+      db.query(`SELECT * FROM change_orders ${ORDER_BY_APPROVAL}`),
+      db.query(`SELECT * FROM daily_site_logs ${ORDER_BY_APPROVAL}`),
+      db.query(`SELECT * FROM qaqc_ncrs ${ORDER_BY_APPROVAL}`),
+      db.query(`SELECT * FROM qaqc_inspections ${ORDER_BY_APPROVAL}`),
+      db.query(`SELECT * FROM hse_logs ${ORDER_BY_APPROVAL}`),
+      db.query("SELECT * FROM audit_logs ORDER BY id DESC LIMIT 50"),
+      db.query<{ kind: string; value: string }>(
+        "SELECT kind, value FROM lookup_values WHERE is_active = 1 ORDER BY sort_order ASC, value ASC"
+      ),
+      getPendingApprovalsCount(),
+    ]);
 
-    const milestones = db.prepare(`SELECT * FROM wbs_milestones ${ORDER_BY_APPROVAL}`).all();
-    const costItems = db.prepare(`SELECT * FROM cost_items ${ORDER_BY_APPROVAL}`).all();
-    const changeOrders = db.prepare(`SELECT * FROM change_orders ${ORDER_BY_APPROVAL}`).all();
-    const dailyLogs = db.prepare(`SELECT * FROM daily_site_logs ${ORDER_BY_APPROVAL}`).all();
-    const ncrs = db.prepare(`SELECT * FROM qaqc_ncrs ${ORDER_BY_APPROVAL}`).all();
-    const inspections = db.prepare(`SELECT * FROM qaqc_inspections ${ORDER_BY_APPROVAL}`).all();
-    const hseLogs = db.prepare(`SELECT * FROM hse_logs ${ORDER_BY_APPROVAL}`).all();
-    const auditLogs = db.prepare("SELECT * FROM audit_logs ORDER BY id DESC LIMIT 50").all();
-
-    const lookupRows = db
-      .prepare("SELECT kind, value FROM lookup_values WHERE is_active = 1 ORDER BY sort_order ASC, value ASC")
-      .all() as { kind: string; value: string }[];
     const filterOptions: Record<string, string[]> = {};
     for (const r of lookupRows) {
       if (!filterOptions[r.kind]) filterOptions[r.kind] = [];
@@ -63,7 +73,7 @@ export async function GET() {
     }
 
     return NextResponse.json({
-      pendingApprovalsCount: getPendingApprovalsCount(),
+      pendingApprovalsCount,
       filterOptions,
       drawings,
       revisions,

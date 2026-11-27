@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { canAccessInputTab, getSessionUser } from "@/lib/auth";
-import { getDb, logAudit } from "@/lib/db";
+import { getDb, logAudit, nowUtc } from "@/lib/db";
 
 export const runtime = "nodejs";
 
@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json();
     const kind = String(body?.kind ?? "");
-    const db = getDb();
+    const db = await getDb();
     const initialStatus = user.role === "PM" ? "Approved" : "Pending Approval";
     const reviewedBy = user.role === "PM" ? user.name : null;
     const reviewedAt = user.role === "PM" ? new Date().toISOString() : null;
@@ -27,15 +27,13 @@ export async function POST(req: NextRequest) {
       if (!building || !discipline || !milestoneName || !baselineDate) {
         return NextResponse.json({ error: "Building, discipline, milestone name, and baseline date are required" }, { status: 400 });
       }
-      const res = db
-        .prepare(`
-          INSERT INTO wbs_milestones (
-            building, discipline, milestone_name, baseline_date, forecast_date, actual_date,
-            planned_pct, actual_pct, planned_value, earned_value, is_critical, status,
-            updated_by, approval_status, reviewed_by, reviewed_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `)
-        .run(
+      const id = await db.insert(
+        `INSERT INTO wbs_milestones (
+          building, discipline, milestone_name, baseline_date, forecast_date, actual_date,
+          planned_pct, actual_pct, planned_value, earned_value, is_critical, status,
+          updated_by, approval_status, reviewed_by, reviewed_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
           building,
           discipline,
           milestoneName,
@@ -51,53 +49,58 @@ export async function POST(req: NextRequest) {
           user.name,
           initialStatus,
           reviewedBy,
-          reviewedAt
-        );
+          reviewedAt,
+        ]
+      );
 
-      logAudit(user.name, user.role, "CREATE_MILESTONE", "milestone", milestoneName, `${building} (${initialStatus})`);
-      return NextResponse.json({ ok: true, id: Number(res.lastInsertRowid), approval_status: initialStatus });
+      await logAudit(user.name, user.role, "CREATE_MILESTONE", "milestone", milestoneName, `${building} (${initialStatus})`);
+      return NextResponse.json({ ok: true, id, approval_status: initialStatus });
     }
 
     if (kind === "update_milestone") {
       const id = Number(body.id);
-      const existing = db.prepare("SELECT * FROM wbs_milestones WHERE id = ?").get(id) as Record<string, unknown> | undefined;
+      const existing = await db.queryOne<Record<string, unknown>>("SELECT * FROM wbs_milestones WHERE id = ?", [id]);
       if (!existing) return NextResponse.json({ error: "Milestone not found" }, { status: 404 });
 
-      db.prepare(`
-        UPDATE wbs_milestones
-        SET forecast_date = ?, actual_pct = ?, earned_value = ?, status = ?, updated_by = ?, updated_at = datetime('now')
-        WHERE id = ?
-      `).run(
-        String(body.forecastDate ?? existing.forecast_date),
-        Number(body.actualPct ?? existing.actual_pct),
-        Number(body.earnedValue ?? existing.earned_value),
-        String(body.status ?? existing.status),
-        user.name,
-        id
+      await db.run(
+        `UPDATE wbs_milestones
+         SET forecast_date = ?, actual_pct = ?, earned_value = ?, status = ?, updated_by = ?, updated_at = ?
+         WHERE id = ?`,
+        [
+          String(body.forecastDate ?? existing.forecast_date),
+          Number(body.actualPct ?? existing.actual_pct),
+          Number(body.earnedValue ?? existing.earned_value),
+          String(body.status ?? existing.status),
+          user.name,
+          nowUtc(),
+          id,
+        ]
       );
 
-      logAudit(user.name, user.role, "UPDATE_MILESTONE", "milestone", String(existing.milestone_name), `Actual ${body.actualPct ?? existing.actual_pct}%`);
+      await logAudit(user.name, user.role, "UPDATE_MILESTONE", "milestone", String(existing.milestone_name), `Actual ${body.actualPct ?? existing.actual_pct}%`);
       return NextResponse.json({ ok: true });
     }
 
     if (kind === "resubmit_milestone") {
       const id = Number(body.id);
-      const existing = db.prepare("SELECT * FROM wbs_milestones WHERE id = ?").get(id) as Record<string, unknown> | undefined;
+      const existing = await db.queryOne<Record<string, unknown>>("SELECT * FROM wbs_milestones WHERE id = ?", [id]);
       if (!existing) return NextResponse.json({ error: "Milestone not found" }, { status: 404 });
-      db.prepare(`
-        UPDATE wbs_milestones
-        SET milestone_name = ?, forecast_date = ?, actual_pct = ?, earned_value = ?, status = ?,
-            approval_status = 'Pending Approval', pm_comment = NULL, reviewed_by = NULL, reviewed_at = NULL, updated_at = datetime('now')
-        WHERE id = ?
-      `).run(
-        body.milestoneName ? String(body.milestoneName) : existing.milestone_name,
-        body.forecastDate ? String(body.forecastDate) : existing.forecast_date,
-        Number(body.actualPct ?? existing.actual_pct),
-        Number(body.earnedValue ?? existing.earned_value),
-        String(body.status ?? existing.status),
-        id
+      await db.run(
+        `UPDATE wbs_milestones
+         SET milestone_name = ?, forecast_date = ?, actual_pct = ?, earned_value = ?, status = ?,
+             approval_status = 'Pending Approval', pm_comment = NULL, reviewed_by = NULL, reviewed_at = NULL, updated_at = ?
+         WHERE id = ?`,
+        [
+          body.milestoneName ? String(body.milestoneName) : existing.milestone_name,
+          body.forecastDate ? String(body.forecastDate) : existing.forecast_date,
+          Number(body.actualPct ?? existing.actual_pct),
+          Number(body.earnedValue ?? existing.earned_value),
+          String(body.status ?? existing.status),
+          nowUtc(),
+          id,
+        ]
       );
-      logAudit(user.name, user.role, "RESUBMIT", "milestone", String(existing.milestone_name), "Resubmitted for PM review");
+      await logAudit(user.name, user.role, "RESUBMIT", "milestone", String(existing.milestone_name), "Resubmitted for PM review");
       return NextResponse.json({ ok: true, approval_status: "Pending Approval" });
     }
 
@@ -109,14 +112,12 @@ export async function POST(req: NextRequest) {
       if (!building || !costCode || !monthLabel) {
         return NextResponse.json({ error: "Building, cost code, and month are required" }, { status: 400 });
       }
-      const res = db
-        .prepare(`
-          INSERT INTO cost_items (
-            building, cost_code, category, month_label, budget_bac, committed_po,
-            certified_ipc, actual_paid, earned_value, updated_by, approval_status, reviewed_by, reviewed_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `)
-        .run(
+      const id = await db.insert(
+        `INSERT INTO cost_items (
+          building, cost_code, category, month_label, budget_bac, committed_po,
+          certified_ipc, actual_paid, earned_value, updated_by, approval_status, reviewed_by, reviewed_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
           building,
           costCode,
           category || "General",
@@ -129,10 +130,11 @@ export async function POST(req: NextRequest) {
           user.name,
           initialStatus,
           reviewedBy,
-          reviewedAt
-        );
-      logAudit(user.name, user.role, "CREATE_COST", "cost_item", `${costCode} (${monthLabel})`, `${building} · BAC $${Number(body.budgetBac ?? 0)}M`);
-      return NextResponse.json({ ok: true, id: Number(res.lastInsertRowid), approval_status: initialStatus });
+          reviewedAt,
+        ]
+      );
+      await logAudit(user.name, user.role, "CREATE_COST", "cost_item", `${costCode} (${monthLabel})`, `${building} · BAC $${Number(body.budgetBac ?? 0)}M`);
+      return NextResponse.json({ ok: true, id, approval_status: initialStatus });
     }
 
     if (kind === "change_order") {
@@ -142,14 +144,12 @@ export async function POST(req: NextRequest) {
       if (!building || !coNumber || !title) {
         return NextResponse.json({ error: "Building, CO number, and title are required" }, { status: 400 });
       }
-      const res = db
-        .prepare(`
-          INSERT INTO change_orders (
-            building, co_number, title, amount, status, submitted_date, reason,
-            updated_by, approval_status, reviewed_by, reviewed_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `)
-        .run(
+      const id = await db.insert(
+        `INSERT INTO change_orders (
+          building, co_number, title, amount, status, submitted_date, reason,
+          updated_by, approval_status, reviewed_by, reviewed_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
           building,
           coNumber,
           title,
@@ -160,17 +160,23 @@ export async function POST(req: NextRequest) {
           user.name,
           initialStatus,
           reviewedBy,
-          reviewedAt
-        );
-      logAudit(user.name, user.role, "CREATE_CO", "change_order", `${coNumber}: ${title}`, `$${Number(body.amount ?? 0)}M`);
-      return NextResponse.json({ ok: true, id: Number(res.lastInsertRowid), approval_status: initialStatus });
+          reviewedAt,
+        ]
+      );
+      await logAudit(user.name, user.role, "CREATE_CO", "change_order", `${coNumber}: ${title}`, `$${Number(body.amount ?? 0)}M`);
+      return NextResponse.json({ ok: true, id, approval_status: initialStatus });
     }
 
     if (kind === "update_co_status") {
       const id = Number(body.id);
       const status = String(body.status ?? "Approved");
-      db.prepare("UPDATE change_orders SET status = ?, updated_by = ?, updated_at = datetime('now') WHERE id = ?").run(status, user.name, id);
-      logAudit(user.name, user.role, "UPDATE_CO_STATUS", "change_order", `CO #${id}`, `Status -> ${status}`);
+      await db.run("UPDATE change_orders SET status = ?, updated_by = ?, updated_at = ? WHERE id = ?", [
+        status,
+        user.name,
+        nowUtc(),
+        id,
+      ]);
+      await logAudit(user.name, user.role, "UPDATE_CO_STATUS", "change_order", `CO #${id}`, `Status -> ${status}`);
       return NextResponse.json({ ok: true });
     }
 

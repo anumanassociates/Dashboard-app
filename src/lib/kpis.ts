@@ -1,4 +1,4 @@
-import { getDb, type ApprovalStatus } from "./db";
+import { getDb, type ApprovalStatus, type DbClient } from "./db";
 import { getRfiOverviewPayload } from "./rfi";
 
 export interface DashboardFilters {
@@ -60,11 +60,10 @@ function classifyLookupBucket(delayDays: number | null, status: string): string 
   return "Beyond 14 days";
 }
 
-function getAllLookups() {
-  const db = getDb();
-  const rows = db
-    .prepare("SELECT kind, value FROM lookup_values WHERE is_active = 1 ORDER BY sort_order ASC, value ASC")
-    .all() as { kind: string; value: string }[];
+async function getAllLookups(db: DbClient) {
+  const rows = await db.query<{ kind: string; value: string }>(
+    "SELECT kind, value FROM lookup_values WHERE is_active = 1 ORDER BY sort_order ASC, value ASC"
+  );
 
   const grouped: Record<string, string[]> = {};
   for (const r of rows) {
@@ -74,8 +73,8 @@ function getAllLookups() {
   return grouped;
 }
 
-export function getPendingApprovalsCount(): number {
-  const db = getDb();
+export async function getPendingApprovalsCount(): Promise<number> {
+  const db = await getDb();
   const tables = [
     "drawings",
     "drawing_revisions",
@@ -89,37 +88,35 @@ export function getPendingApprovalsCount(): number {
   ];
   let total = 0;
   for (const tbl of tables) {
-    const row = db
-      .prepare(`SELECT COUNT(*) as cnt FROM ${tbl} WHERE approval_status = 'Pending Approval'`)
-      .get() as { cnt: number };
+    const row = await db.queryOne<{ cnt: number | string }>(
+      `SELECT COUNT(*) as cnt FROM ${tbl} WHERE approval_status = 'Pending Approval'`
+    );
     total += Number(row?.cnt || 0);
   }
   return total;
 }
 
-export function computeDashboardPayload(filters: DashboardFilters = {}) {
-  const db = getDb();
+export async function computeDashboardPayload(filters: DashboardFilters = {}) {
+  const db = await getDb();
   const todayIso = new Date().toISOString().slice(0, 10);
 
   // Dashboard analytics STRICTLY read PM-Approved records
-  const rawDrawings = db
-    .prepare("SELECT * FROM drawings WHERE approval_status = 'Approved' ORDER BY id DESC")
-    .all() as Record<string, unknown>[];
+  const rawDrawings = await db.query<Record<string, unknown>>(
+    "SELECT * FROM drawings WHERE approval_status = 'Approved' ORDER BY id DESC"
+  );
 
-  const rawRevs = db
-    .prepare("SELECT * FROM drawing_revisions WHERE approval_status = 'Approved' ORDER BY rev_num ASC, id ASC")
-    .all() as Record<string, unknown>[];
+  const rawRevs = await db.query<Record<string, unknown>>(
+    "SELECT * FROM drawing_revisions WHERE approval_status = 'Approved' ORDER BY rev_num ASC, id ASC"
+  );
 
-  const approvedRevisionsLog = db
-    .prepare(`
-      SELECT r.*, d.title AS drawing_title, d.sheet_no, d.discipline, d.location
-      FROM drawing_revisions r
-      JOIN drawings d ON d.id = r.drawing_id
-      WHERE r.approval_status = 'Approved' AND d.approval_status = 'Approved'
-      ORDER BY r.id DESC
-      LIMIT 100
-    `)
-    .all() as Record<string, unknown>[];
+  const approvedRevisionsLog = await db.query<Record<string, unknown>>(
+    `SELECT r.*, d.title AS drawing_title, d.sheet_no, d.discipline, d.location
+     FROM drawing_revisions r
+     JOIN drawings d ON d.id = r.drawing_id
+     WHERE r.approval_status = 'Approved' AND d.approval_status = 'Approved'
+     ORDER BY r.id DESC
+     LIMIT 100`
+  );
 
   const revByDrawing = new Map<number, Record<string, unknown>[]>();
   for (const rev of rawRevs) {
@@ -272,23 +269,23 @@ export function computeDashboardPayload(filters: DashboardFilters = {}) {
   const buildingFilter = filters.building && filters.building !== "ALL" ? filters.building : null;
   const discFilter = filters.discipline && filters.discipline !== "ALL" ? filters.discipline : null;
 
-  const milestonesAll = db
-    .prepare("SELECT * FROM wbs_milestones WHERE approval_status = 'Approved' ORDER BY id DESC")
-    .all() as Record<string, unknown>[];
+  const milestonesAll = await db.query<Record<string, unknown>>(
+    "SELECT * FROM wbs_milestones WHERE approval_status = 'Approved' ORDER BY id DESC"
+  );
   const milestones = milestonesAll.filter((m) => {
     if (buildingFilter && String(m.building) !== buildingFilter) return false;
     if (discFilter && String(m.discipline) !== discFilter) return false;
     return true;
   });
 
-  const costAll = db
-    .prepare("SELECT * FROM cost_items WHERE approval_status = 'Approved' ORDER BY id DESC")
-    .all() as Record<string, unknown>[];
+  const costAll = await db.query<Record<string, unknown>>(
+    "SELECT * FROM cost_items WHERE approval_status = 'Approved' ORDER BY id DESC"
+  );
   const costItems = costAll.filter((c) => (!buildingFilter ? true : String(c.building) === buildingFilter));
 
-  const coAll = db
-    .prepare("SELECT * FROM change_orders WHERE approval_status = 'Approved' ORDER BY id DESC")
-    .all() as Record<string, unknown>[];
+  const coAll = await db.query<Record<string, unknown>>(
+    "SELECT * FROM change_orders WHERE approval_status = 'Approved' ORDER BY id DESC"
+  );
   const changeOrders = coAll.filter((c) => (!buildingFilter ? true : String(c.building) === buildingFilter));
 
   const milestonePv = milestones.reduce((s, m) => s + Number(m.planned_value || 0), 0);
@@ -340,32 +337,32 @@ export function computeDashboardPayload(filters: DashboardFilters = {}) {
   const sCurve = Array.from(monthMap.values());
 
   // Site QA/QC, HSE, Daily Logs (PM-Approved only, newest added first by id DESC!)
-  const ncrsAll = db
-    .prepare("SELECT * FROM qaqc_ncrs WHERE approval_status = 'Approved' ORDER BY id DESC")
-    .all() as Record<string, unknown>[];
+  const ncrsAll = await db.query<Record<string, unknown>>(
+    "SELECT * FROM qaqc_ncrs WHERE approval_status = 'Approved' ORDER BY id DESC"
+  );
   const ncrs = ncrsAll.filter((n) => {
     if (buildingFilter && String(n.building) !== buildingFilter) return false;
     if (discFilter && String(n.discipline) !== discFilter) return false;
     return true;
   });
 
-  const inspAll = db
-    .prepare("SELECT * FROM qaqc_inspections WHERE approval_status = 'Approved' ORDER BY id DESC")
-    .all() as Record<string, unknown>[];
+  const inspAll = await db.query<Record<string, unknown>>(
+    "SELECT * FROM qaqc_inspections WHERE approval_status = 'Approved' ORDER BY id DESC"
+  );
   const inspections = inspAll.filter((i) => {
     if (buildingFilter && String(i.building) !== buildingFilter) return false;
     if (discFilter && String(i.discipline) !== discFilter) return false;
     return true;
   });
 
-  const hseAll = db
-    .prepare("SELECT * FROM hse_logs WHERE approval_status = 'Approved' ORDER BY id DESC")
-    .all() as Record<string, unknown>[];
+  const hseAll = await db.query<Record<string, unknown>>(
+    "SELECT * FROM hse_logs WHERE approval_status = 'Approved' ORDER BY id DESC"
+  );
   const hseLogs = hseAll.filter((h) => (!buildingFilter ? true : String(h.building) === buildingFilter));
 
-  const dailyAll = db
-    .prepare("SELECT * FROM daily_site_logs WHERE approval_status = 'Approved' ORDER BY id DESC")
-    .all() as Record<string, unknown>[];
+  const dailyAll = await db.query<Record<string, unknown>>(
+    "SELECT * FROM daily_site_logs WHERE approval_status = 'Approved' ORDER BY id DESC"
+  );
   const dailyLogs = dailyAll.filter((l) => (!buildingFilter ? true : String(l.building) === buildingFilter));
 
   const openNcrCount = ncrs.filter((n) => String(n.status) !== "Closed").length;
@@ -405,7 +402,7 @@ export function computeDashboardPayload(filters: DashboardFilters = {}) {
       actual: Number(l.actual_manpower || 0),
     }));
 
-  const lookups = getAllLookups();
+  const lookups = await getAllLookups(db);
   const dynamicBuildingSet = new Set<string>([
     ...(lookups.BUILDING ?? ["AB Building", "CD Building", "EF Building", "Master Plan"]),
     ...milestonesAll.map((m) => String(m.building)),
@@ -543,7 +540,7 @@ export function computeDashboardPayload(filters: DashboardFilters = {}) {
     },
   ];
 
-  const rfiOverview = getRfiOverviewPayload(db);
+  const rfiOverview = await getRfiOverviewPayload(db);
   const filteredRfis = rfiOverview.requests.filter((r) => {
     if (buildingFilter && String(r.building) !== buildingFilter) return false;
     if (discFilter && String(r.discipline) !== discFilter) return false;
@@ -552,7 +549,7 @@ export function computeDashboardPayload(filters: DashboardFilters = {}) {
 
   return {
     generatedAt: new Date().toISOString(),
-    pendingApprovalsCount: getPendingApprovalsCount(),
+    pendingApprovalsCount: await getPendingApprovalsCount(),
     filterOptions: {
       ...lookups,
       BUILDING: buildings,
