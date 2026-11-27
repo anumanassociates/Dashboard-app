@@ -3,6 +3,7 @@ import { getRfiOverviewPayload } from "./rfi";
 import { getComputedWbsNodes } from "./v12";
 
 export interface DashboardFilters {
+  projectId?: number;
   building?: string;
   discipline?: string;
   lookupBucket?: string;
@@ -74,11 +75,10 @@ async function getAllLookups(db: DbClient) {
   return grouped;
 }
 
-export async function getPendingApprovalsCount(): Promise<number> {
+export async function getPendingApprovalsCount(projectId = 1): Promise<number> {
   const db = await getDb();
   const tables = [
     "drawings",
-    "drawing_revisions",
     "wbs_milestones",
     "cost_items",
     "change_orders",
@@ -92,33 +92,46 @@ export async function getPendingApprovalsCount(): Promise<number> {
   let total = 0;
   for (const tbl of tables) {
     const row = await db.queryOne<{ cnt: number | string }>(
-      `SELECT COUNT(*) as cnt FROM ${tbl} WHERE approval_status = 'Pending Approval'`
+      `SELECT COUNT(*) as cnt FROM ${tbl} WHERE project_id = ? AND approval_status = 'Pending Approval'`,
+      [projectId]
     );
     total += Number(row?.cnt || 0);
   }
+  const revRow = await db.queryOne<{ cnt: number | string }>(
+    `SELECT COUNT(*) as cnt FROM drawing_revisions r JOIN drawings d ON d.id = r.drawing_id WHERE d.project_id = ? AND r.approval_status = 'Pending Approval'`,
+    [projectId]
+  );
+  total += Number(revRow?.cnt || 0);
   return total;
 }
 
 export async function computeDashboardPayload(filters: DashboardFilters = {}) {
   const db = await getDb();
+  const projectId = filters.projectId ?? 1;
   const todayIso = new Date().toISOString().slice(0, 10);
 
-  // Dashboard analytics STRICTLY read PM-Approved records
+  // Dashboard analytics STRICTLY read PM-Approved records for the active project
   const rawDrawings = await db.query<Record<string, unknown>>(
-    "SELECT * FROM drawings WHERE approval_status = 'Approved' ORDER BY id DESC"
+    "SELECT * FROM drawings WHERE project_id = ? AND approval_status = 'Approved' ORDER BY id DESC",
+    [projectId]
   );
 
   const rawRevs = await db.query<Record<string, unknown>>(
-    "SELECT * FROM drawing_revisions WHERE approval_status = 'Approved' ORDER BY rev_num ASC, id ASC"
+    `SELECT r.* FROM drawing_revisions r
+     JOIN drawings d ON d.id = r.drawing_id
+     WHERE d.project_id = ? AND r.approval_status = 'Approved'
+     ORDER BY r.rev_num ASC, r.id ASC`,
+    [projectId]
   );
 
   const approvedRevisionsLog = await db.query<Record<string, unknown>>(
     `SELECT r.*, d.title AS drawing_title, d.sheet_no, d.discipline, d.location
      FROM drawing_revisions r
      JOIN drawings d ON d.id = r.drawing_id
-     WHERE r.approval_status = 'Approved' AND d.approval_status = 'Approved'
+     WHERE d.project_id = ? AND r.approval_status = 'Approved' AND d.approval_status = 'Approved'
      ORDER BY r.id DESC
-     LIMIT 100`
+     LIMIT 100`,
+    [projectId]
   );
 
   const revByDrawing = new Map<number, Record<string, unknown>[]>();
@@ -273,7 +286,8 @@ export async function computeDashboardPayload(filters: DashboardFilters = {}) {
   const discFilter = filters.discipline && filters.discipline !== "ALL" ? filters.discipline : null;
 
   const milestonesAll = await db.query<Record<string, unknown>>(
-    "SELECT * FROM wbs_milestones WHERE approval_status = 'Approved' ORDER BY id DESC"
+    "SELECT * FROM wbs_milestones WHERE project_id = ? AND approval_status = 'Approved' ORDER BY id DESC",
+    [projectId]
   );
   const milestones = milestonesAll.filter((m) => {
     if (buildingFilter && String(m.building) !== buildingFilter) return false;
@@ -282,12 +296,14 @@ export async function computeDashboardPayload(filters: DashboardFilters = {}) {
   });
 
   const costAll = await db.query<Record<string, unknown>>(
-    "SELECT * FROM cost_items WHERE approval_status = 'Approved' ORDER BY id DESC"
+    "SELECT * FROM cost_items WHERE project_id = ? AND approval_status = 'Approved' ORDER BY id DESC",
+    [projectId]
   );
   const costItems = costAll.filter((c) => (!buildingFilter ? true : String(c.building) === buildingFilter));
 
   const coAll = await db.query<Record<string, unknown>>(
-    "SELECT * FROM change_orders WHERE approval_status = 'Approved' ORDER BY id DESC"
+    "SELECT * FROM change_orders WHERE project_id = ? AND approval_status = 'Approved' ORDER BY id DESC",
+    [projectId]
   );
   const changeOrders = coAll.filter((c) => (!buildingFilter ? true : String(c.building) === buildingFilter));
 
@@ -341,7 +357,8 @@ export async function computeDashboardPayload(filters: DashboardFilters = {}) {
 
   // Site QA/QC, HSE, Daily Logs (PM-Approved only, newest added first by id DESC!)
   const ncrsAll = await db.query<Record<string, unknown>>(
-    "SELECT * FROM qaqc_ncrs WHERE approval_status = 'Approved' ORDER BY id DESC"
+    "SELECT * FROM qaqc_ncrs WHERE project_id = ? AND approval_status = 'Approved' ORDER BY id DESC",
+    [projectId]
   );
   const ncrs = ncrsAll.filter((n) => {
     if (buildingFilter && String(n.building) !== buildingFilter) return false;
@@ -350,7 +367,8 @@ export async function computeDashboardPayload(filters: DashboardFilters = {}) {
   });
 
   const inspAll = await db.query<Record<string, unknown>>(
-    "SELECT * FROM qaqc_inspections WHERE approval_status = 'Approved' ORDER BY id DESC"
+    "SELECT * FROM qaqc_inspections WHERE project_id = ? AND approval_status = 'Approved' ORDER BY id DESC",
+    [projectId]
   );
   const inspections = inspAll.filter((i) => {
     if (buildingFilter && String(i.building) !== buildingFilter) return false;
@@ -359,12 +377,14 @@ export async function computeDashboardPayload(filters: DashboardFilters = {}) {
   });
 
   const hseAll = await db.query<Record<string, unknown>>(
-    "SELECT * FROM hse_logs WHERE approval_status = 'Approved' ORDER BY id DESC"
+    "SELECT * FROM hse_logs WHERE project_id = ? AND approval_status = 'Approved' ORDER BY id DESC",
+    [projectId]
   );
   const hseLogs = hseAll.filter((h) => (!buildingFilter ? true : String(h.building) === buildingFilter));
 
   const dailyAll = await db.query<Record<string, unknown>>(
-    "SELECT * FROM daily_site_logs WHERE approval_status = 'Approved' ORDER BY id DESC"
+    "SELECT * FROM daily_site_logs WHERE project_id = ? AND approval_status = 'Approved' ORDER BY id DESC",
+    [projectId]
   );
   const dailyLogs = dailyAll.filter((l) => (!buildingFilter ? true : String(l.building) === buildingFilter));
 
@@ -545,13 +565,14 @@ export async function computeDashboardPayload(filters: DashboardFilters = {}) {
 
   const rfiOverview = await getRfiOverviewPayload(db);
   const filteredRfis = rfiOverview.requests.filter((r) => {
+    if (Number(r.project_id || 1) !== projectId) return false;
     if (buildingFilter && String(r.building) !== buildingFilter) return false;
     if (discFilter && String(r.discipline) !== discFilter) return false;
     return true;
   });
 
   // PRD v1.2 Aggregations: Hierarchical WBS Rollup, Dynamic Forms / PTW, & Company Workforce
-  const wbsData = await getComputedWbsNodes(db, 1);
+  const wbsData = await getComputedWbsNodes(db, projectId);
   const rootWbs = wbsData.nodes.filter((n) => n.parent_id === null);
   const leafActivities = wbsData.nodes.filter((n) => n.node_type === "Executable Activity");
   const wbsOverallPct =
@@ -561,7 +582,8 @@ export async function computeDashboardPayload(filters: DashboardFilters = {}) {
   const delayedWbsCount = leafActivities.filter((n) => n.status === "Delayed").length;
   const completedWbsCount = leafActivities.filter((n) => n.completion_pct >= 100).length;
   const overProgressRow = await db.queryOne<{ cnt: number | string }>(
-    "SELECT COUNT(*) AS cnt FROM activity_progress WHERE is_over_progress = 1"
+    "SELECT COUNT(*) AS cnt FROM activity_progress WHERE project_id = ? AND is_over_progress = 1",
+    [projectId]
   );
   const overProgressCount = Number(overProgressRow?.cnt || 0);
 
@@ -569,7 +591,7 @@ export async function computeDashboardPayload(filters: DashboardFilters = {}) {
     category: string;
     form_name: string;
     approval_status: string;
-  }>("SELECT category, form_name, approval_status FROM dynamic_form_submissions");
+  }>("SELECT category, form_name, approval_status FROM dynamic_form_submissions WHERE project_id = ?", [projectId]);
 
   const activePermitsCount = formSubmissions.filter(
     (s) => s.form_name.includes("PERMIT") && s.approval_status === "Approved"
@@ -585,7 +607,8 @@ export async function computeDashboardPayload(filters: DashboardFilters = {}) {
   );
   const totalCompanyEmployees = Number(empRow?.cnt || 0);
   const activeProject = await db.queryOne<Record<string, unknown>>(
-    "SELECT * FROM projects WHERE id = 1"
+    "SELECT * FROM projects WHERE id = ?",
+    [projectId]
   );
 
   // Enrich healthCards with PRD v1.2 Activity, PTW, and Employee KPIs
@@ -596,7 +619,8 @@ export async function computeDashboardPayload(filters: DashboardFilters = {}) {
 
   return {
     generatedAt: new Date().toISOString(),
-    pendingApprovalsCount: await getPendingApprovalsCount(),
+    projectId,
+    pendingApprovalsCount: await getPendingApprovalsCount(projectId),
     v12: {
       activeProject,
       wbsOverallPct,

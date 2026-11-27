@@ -49,9 +49,14 @@ export async function POST(req: NextRequest) {
     }
 
     if (body.action === "create_project") {
+      const enabledModules = Array.isArray(body.enabledModules)
+        ? body.enabledModules
+        : ["design", "execution", "daily_log", "quality_safety"];
+      const scheduleSource = String(body.scheduleSource || "Blank WBS");
+
       const id = await db.insert(
-        `INSERT INTO projects (company_id, code, name, client, location, pm_name, start_date, planned_end_date, currency, status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Active')`,
+        `INSERT INTO projects (company_id, code, name, client, location, pm_name, start_date, planned_end_date, currency, enabled_modules_json, schedule_source, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Active')`,
         [
           Number(body.companyId || 1),
           String(body.code),
@@ -62,16 +67,78 @@ export async function POST(req: NextRequest) {
           String(body.startDate),
           String(body.plannedEndDate),
           body.currency === "INR" ? "INR" : "USD",
+          JSON.stringify(enabledModules),
+          scheduleSource,
         ]
       );
-      // Create blank baseline schedule version 1 for new project
-      await db.insert(
+
+      // Assign selected dynamic forms (or all active forms if none explicitly passed)
+      const selectedFormIds: number[] = Array.isArray(body.selectedFormIds) ? body.selectedFormIds.map(Number) : [];
+      if (selectedFormIds.length > 0) {
+        for (const fid of selectedFormIds) {
+          await db.run(
+            `INSERT INTO project_form_assignments (project_id, form_id, is_enabled) VALUES (?, ?, 1)`,
+            [id, fid]
+          );
+        }
+      }
+
+      // Create Schedule Version 1 (starts blank unless Company Template selected)
+      const verId = await db.insert(
         `INSERT INTO schedule_versions (project_id, version_no, label, source_format, uploaded_by, approval_status, is_active, notes)
-         VALUES (?, 1, 'Version 1 – Project Baseline', 'Custom Builder', ?, 'Approved', 1, 'Initial project WBS')`,
-        [id, user.name]
+         VALUES (?, 1, ?, ?, ?, 'Approved', 1, 'Initial project schedule')`,
+        [id, `Version 1 – ${scheduleSource}`, scheduleSource, user.name]
       );
-      await logAudit(user.name, user.role, "CREATED", "projects", String(body.name), `Currency: ${body.currency || "USD"}`);
+
+      if (scheduleSource === "Company WBS Template") {
+        const g1 = await db.insert(
+          `INSERT INTO wbs_nodes (project_id, version_id, parent_id, wbs_code, node_name, node_type, hierarchy_level, discipline, location, planned_qty, unit, weightage, status)
+           VALUES (?, ?, NULL, '1', 'Substructure & Foundation', 'WBS Group', 1, 'Structure', 'Zone A', 0, 'm3', 50, 'Not Started')`,
+          [id, verId]
+        );
+        await db.insert(
+          `INSERT INTO wbs_nodes (project_id, version_id, parent_id, wbs_code, node_name, node_type, source_activity_id, hierarchy_level, discipline, location, planned_qty, unit, weightage, status)
+           VALUES (?, ?, ?, '1.1', 'Excavation & PCC', 'Executable Activity', 'TPL-101', 2, 'Structure', 'Zone A', 100, 'm3', 50, 'Not Started')`,
+          [id, verId, g1]
+        );
+      }
+
+      await logAudit(user.name, user.role, "CREATED", "projects", String(body.name), `Currency: ${body.currency || "USD"} | Schedule: ${scheduleSource}`);
       return NextResponse.json({ ok: true, id });
+    }
+
+    if (body.action === "delete_project") {
+      const projectId = Number(body.projectId);
+      if (!projectId) {
+        return NextResponse.json({ error: "projectId is required" }, { status: 400 });
+      }
+      const proj = await db.queryOne<{ name: string }>("SELECT name FROM projects WHERE id = ?", [projectId]);
+      if (!proj) {
+        return NextResponse.json({ error: "Project not found" }, { status: 404 });
+      }
+      const tables = [
+        "drawings",
+        "wbs_milestones",
+        "cost_items",
+        "change_orders",
+        "qaqc_ncrs",
+        "qaqc_inspections",
+        "hse_logs",
+        "daily_site_logs",
+        "rfi_requests",
+        "activity_progress",
+        "wbs_nodes",
+        "schedule_versions",
+        "dynamic_form_submissions",
+        "project_form_assignments",
+        "project_members",
+      ];
+      for (const tbl of tables) {
+        await db.run(`DELETE FROM ${tbl} WHERE project_id = ?`, [projectId]);
+      }
+      await db.run("DELETE FROM projects WHERE id = ?", [projectId]);
+      await logAudit(user.name, user.role, "DELETED", "projects", proj.name, `Project #${projectId} deleted`);
+      return NextResponse.json({ ok: true });
     }
 
     if (body.action === "assign_member") {

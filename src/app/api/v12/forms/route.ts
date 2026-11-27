@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser, canConfigureTemplates, canApprove, canApproveSafety, canApproveQuality } from "@/lib/auth";
+import { getActiveProjectId, getSessionUser, canConfigureTemplates, canApprove, canApproveSafety, canApproveQuality } from "@/lib/auth";
 import { getDb, logAudit } from "@/lib/db";
 
 export async function GET(req: NextRequest) {
   try {
-    const projectId = Number(req.nextUrl.searchParams.get("projectId") || 1);
+    const activeProjId = await getActiveProjectId();
+    const projectId = Number(req.nextUrl.searchParams.get("projectId") || activeProjId);
     const db = await getDb();
     const forms = await db.query("SELECT * FROM dynamic_forms ORDER BY category ASC, form_group ASC, id ASC");
     const assignments = await db.query(
@@ -27,6 +28,8 @@ export async function POST(req: NextRequest) {
     const user = await getSessionUser();
     const body = await req.json();
     const db = await getDb();
+    const activeProjId = await getActiveProjectId();
+    const reqProjectId = Number(body.projectId || activeProjId);
 
     if (body.action === "create_form") {
       if (!canConfigureTemplates(user.role)) {
@@ -56,7 +59,7 @@ export async function POST(req: NextRequest) {
       );
       await db.insert(
         `INSERT INTO project_form_assignments (project_id, form_id, is_enabled) VALUES (?, ?, 1)`,
-        [Number(body.projectId || 1), formId]
+        [reqProjectId, formId]
       );
       await logAudit(user.name, user.role, "PUBLISHED", "dynamic_forms", `${body.name} v${nextVer}`);
       return NextResponse.json({ ok: true, id: formId, version: nextVer });
@@ -80,7 +83,7 @@ export async function POST(req: NextRequest) {
         `INSERT INTO dynamic_form_submissions (project_id, form_id, form_version, category, form_name, data_json, approval_status, target_approver_role, submitted_by)
          VALUES (?, ?, ?, ?, ?, ?, 'Pending Approval', ?, ?)`,
         [
-          Number(body.projectId || 1),
+          reqProjectId,
           form.id,
           form.version,
           form.category,

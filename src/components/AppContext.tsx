@@ -14,8 +14,13 @@ export interface DashboardFiltersState {
 export type DashboardPayload = any;
 
 interface AppContextValue {
+  loggedIn: boolean | null;
+  activeProjectId: number;
   user: DemoUser | null;
   availableRoles: DemoUser[];
+  login: (role: Role) => Promise<void>;
+  logout: () => Promise<void>;
+  selectProject: (projectId: number) => Promise<void>;
   switchRole: (role: Role) => Promise<void>;
   filters: DashboardFiltersState;
   setFilters: React.Dispatch<React.SetStateAction<DashboardFiltersState>>;
@@ -27,6 +32,8 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
+  const [activeProjectId, setActiveProjectId] = useState<number>(1);
   const [user, setUser] = useState<DemoUser | null>(null);
   const [availableRoles, setAvailableRoles] = useState<DemoUser[]>([]);
   const [filters, setFilters] = useState<DashboardFiltersState>({
@@ -42,8 +49,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const res = await fetch("/api/auth/session", { cache: "no-store" });
     if (res.ok) {
       const data = await res.json();
+      setLoggedIn(Boolean(data.loggedIn));
+      setActiveProjectId(Number(data.activeProjectId || 1));
       setUser(data.user);
       setAvailableRoles(data.availableRoles || []);
+    } else {
+      setLoggedIn(false);
     }
   }, []);
 
@@ -66,6 +77,47 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [filters]);
 
+  const login = useCallback(
+    async (role: Role) => {
+      const res = await fetch("/api/auth/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "login", role }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setLoggedIn(true);
+        setUser(data.user);
+        await refreshDashboard();
+      }
+    },
+    [refreshDashboard]
+  );
+
+  const logout = useCallback(async () => {
+    await fetch("/api/auth/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "logout" }),
+    });
+    setLoggedIn(false);
+  }, []);
+
+  const selectProject = useCallback(
+    async (projectId: number) => {
+      const res = await fetch("/api/auth/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "select_project", projectId }),
+      });
+      if (res.ok) {
+        setActiveProjectId(projectId);
+        await refreshDashboard();
+      }
+    },
+    [refreshDashboard]
+  );
+
   const switchRole = useCallback(
     async (role: Role) => {
       const res = await fetch("/api/auth/session", {
@@ -87,14 +139,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [fetchSession]);
 
   useEffect(() => {
-    refreshDashboard();
-  }, [refreshDashboard]);
+    if (loggedIn) {
+      refreshDashboard();
+    }
+  }, [loggedIn, refreshDashboard]);
 
   return (
     <AppContext.Provider
       value={{
+        loggedIn,
+        activeProjectId,
         user,
         availableRoles,
+        login,
+        logout,
+        selectProject,
         switchRole,
         filters,
         setFilters,

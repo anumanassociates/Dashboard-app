@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { canAccessInputTab, getSessionUser } from "@/lib/auth";
+import { canAccessInputTab, getActiveProjectId, getSessionUser } from "@/lib/auth";
 import { getDb, logAudit, nowUtc } from "@/lib/db";
 
 export const runtime = "nodejs";
@@ -14,6 +14,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const action = String(body?.action ?? "create");
     const db = await getDb();
+    const projectId = await getActiveProjectId();
     const initialStatus = user.role === "PM" ? "Approved" : "Pending Approval";
     const reviewedBy = user.role === "PM" ? user.name : null;
     const reviewedAt = user.role === "PM" ? new Date().toISOString() : null;
@@ -35,10 +36,11 @@ export async function POST(req: NextRequest) {
 
       const drawingId = await db.insert(
         `INSERT INTO drawings (
-          discipline, location, category, sheet_no, title, level, drawing_type,
+          project_id, discipline, location, category, sheet_no, title, level, drawing_type,
           expected_date, link, created_by, approval_status, reviewed_by, reviewed_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
+          projectId,
           discipline,
           location,
           category,

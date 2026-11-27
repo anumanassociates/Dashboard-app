@@ -61,7 +61,7 @@ interface ProgressLog {
 }
 
 export default function WbsSchedulePage() {
-  const { user, refreshDashboard } = useApp();
+  const { user, activeProjectId, refreshDashboard } = useApp();
   const [nodes, setNodes] = useState<WbsNode[]>([]);
   const [versions, setVersions] = useState<ScheduleVersion[]>([]);
   const [activeVersionId, setActiveVersionId] = useState<number | null>(null);
@@ -91,7 +91,7 @@ export default function WbsSchedulePage() {
   const [importDiff, setImportDiff] = useState<{ newCount: number; matchedCount: number; deletedCount: number } | null>(null);
 
   const load = async (verId?: number) => {
-    const q = verId ? `?projectId=1&versionId=${verId}` : "?projectId=1";
+    const q = verId ? `?projectId=${activeProjectId}&versionId=${verId}` : `?projectId=${activeProjectId}`;
     const res = await fetch(`/api/v12/wbs${q}`);
     if (res.ok) {
       const data = await res.json();

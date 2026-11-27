@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { canAccessInputTab, getSessionUser } from "@/lib/auth";
+import { canAccessInputTab, getActiveProjectId, getSessionUser } from "@/lib/auth";
 import { getDb, logAudit } from "@/lib/db";
 
 export const runtime = "nodejs";
@@ -10,6 +10,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const kind = String(body?.kind ?? "");
     const db = await getDb();
+    const projectId = await getActiveProjectId();
 
     const isHse = kind === "hse" || kind === "resubmit_hse";
     const isQaqc = kind === "ncr" || kind === "resubmit_ncr" || kind === "close_ncr" || kind === "inspection" || kind === "resubmit_inspection";
@@ -32,12 +33,13 @@ export async function POST(req: NextRequest) {
       }
       const id = await db.insert(
         `INSERT INTO daily_site_logs (
-          log_date, building, trade, planned_manpower, actual_manpower,
+          project_id, log_date, building, trade, planned_manpower, actual_manpower,
           equipment_name, equipment_scheduled_hrs, equipment_active_hrs,
           material_issued, material_theoretical, work_summary,
           created_by, approval_status, reviewed_by, reviewed_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
+          projectId,
           logDate,
           building,
           trade,
@@ -91,10 +93,11 @@ export async function POST(req: NextRequest) {
       }
       const id = await db.insert(
         `INSERT INTO qaqc_ncrs (
-          building, discipline, ncr_no, title, severity, status, raised_date, rework_cost,
+          project_id, building, discipline, ncr_no, title, severity, status, raised_date, rework_cost,
           updated_by, approval_status, reviewed_by, reviewed_at
-        ) VALUES (?, ?, ?, ?, ?, 'Open', ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, 'Open', ?, ?, ?, ?, ?, ?)`,
         [
+          projectId,
           building,
           discipline,
           ncrNo,
@@ -151,10 +154,11 @@ export async function POST(req: NextRequest) {
       }
       const id = await db.insert(
         `INSERT INTO qaqc_inspections (
-          building, discipline, inspection_date, total_inspections, first_pass_approved,
+          project_id, building, discipline, inspection_date, total_inspections, first_pass_approved,
           snags_raised, snags_closed, updated_by, approval_status, reviewed_by, reviewed_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
+          projectId,
           building,
           discipline,
           String(body.inspectionDate ?? new Date().toISOString().slice(0, 10)),
@@ -202,11 +206,12 @@ export async function POST(req: NextRequest) {
       }
       const id = await db.insert(
         `INSERT INTO hse_logs (
-          building, log_date, man_hours, lti_count, recordable_count, near_misses,
+          project_id, building, log_date, man_hours, lti_count, recordable_count, near_misses,
           unsafe_acts_raised, unsafe_acts_closed, permit_compliance_pct,
           updated_by, approval_status, reviewed_by, reviewed_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
+          projectId,
           building,
           logDate,
           Number(body.manHours ?? 0),

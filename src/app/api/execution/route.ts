@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { canAccessInputTab, getSessionUser } from "@/lib/auth";
+import { canAccessInputTab, getActiveProjectId, getSessionUser } from "@/lib/auth";
 import { getDb, logAudit, nowUtc } from "@/lib/db";
 
 export const runtime = "nodejs";
@@ -14,6 +14,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const kind = String(body?.kind ?? "");
     const db = await getDb();
+    const projectId = await getActiveProjectId();
     const initialStatus = user.role === "PM" ? "Approved" : "Pending Approval";
     const reviewedBy = user.role === "PM" ? user.name : null;
     const reviewedAt = user.role === "PM" ? new Date().toISOString() : null;
@@ -29,11 +30,12 @@ export async function POST(req: NextRequest) {
       }
       const id = await db.insert(
         `INSERT INTO wbs_milestones (
-          building, discipline, milestone_name, baseline_date, forecast_date, actual_date,
+          project_id, building, discipline, milestone_name, baseline_date, forecast_date, actual_date,
           planned_pct, actual_pct, planned_value, earned_value, is_critical, status,
           updated_by, approval_status, reviewed_by, reviewed_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
+          projectId,
           building,
           discipline,
           milestoneName,
@@ -114,10 +116,11 @@ export async function POST(req: NextRequest) {
       }
       const id = await db.insert(
         `INSERT INTO cost_items (
-          building, cost_code, category, month_label, budget_bac, committed_po,
+          project_id, building, cost_code, category, month_label, budget_bac, committed_po,
           certified_ipc, actual_paid, earned_value, updated_by, approval_status, reviewed_by, reviewed_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
+          projectId,
           building,
           costCode,
           category || "General",
@@ -146,10 +149,11 @@ export async function POST(req: NextRequest) {
       }
       const id = await db.insert(
         `INSERT INTO change_orders (
-          building, co_number, title, amount, status, submitted_date, reason,
+          project_id, building, co_number, title, amount, status, submitted_date, reason,
           updated_by, approval_status, reviewed_by, reviewed_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
+          projectId,
           building,
           coNumber,
           title,

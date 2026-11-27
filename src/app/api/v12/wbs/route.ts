@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser, canConfigureTemplates } from "@/lib/auth";
+import { getActiveProjectId, getSessionUser, canConfigureTemplates } from "@/lib/auth";
 import { getDb, logAudit } from "@/lib/db";
 import { getComputedWbsNodes, parseScheduleText } from "@/lib/v12";
 
 export async function GET(req: NextRequest) {
   try {
-    const projectId = Number(req.nextUrl.searchParams.get("projectId") || 1);
+    const activeProjId = await getActiveProjectId();
+    const projectId = Number(req.nextUrl.searchParams.get("projectId") || activeProjId);
     const versionIdParam = req.nextUrl.searchParams.get("versionId");
     const versionId = versionIdParam ? Number(versionIdParam) : undefined;
 
@@ -35,7 +36,8 @@ export async function POST(req: NextRequest) {
     }
     const body = await req.json();
     const db = await getDb();
-    const projectId = Number(body.projectId || 1);
+    const activeProjId = await getActiveProjectId();
+    const projectId = Number(body.projectId || activeProjId);
 
     if (body.action === "add_node") {
       const parentId = body.parentId ? Number(body.parentId) : null;

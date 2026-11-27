@@ -81,6 +81,8 @@ export async function initV12Schema(db: DbClient) {
       start_date TEXT NOT NULL,
       planned_end_date TEXT NOT NULL,
       currency TEXT NOT NULL DEFAULT 'USD',
+      enabled_modules_json TEXT NOT NULL DEFAULT '["design","execution","daily_log","quality_safety"]',
+      schedule_source TEXT NOT NULL DEFAULT 'Primavera P6 XER',
       status TEXT NOT NULL DEFAULT 'Active',
       created_at ${tsDefault}
     );
@@ -190,6 +192,39 @@ export async function initV12Schema(db: DbClient) {
       created_at ${tsDefault}
     );
   `);
+
+  await ensureProjectColumns(db);
+}
+
+async function addColIfMissing(db: DbClient, table: string, col: string, defSql: string) {
+  if (db.isPostgres) {
+    await db.exec(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS ${col} ${defSql};`);
+  } else {
+    const cols = await db.query<{ name: string }>(`PRAGMA table_info(${table})`);
+    if (!cols.some((c) => c.name === col)) {
+      await db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${defSql};`);
+    }
+  }
+}
+
+export async function ensureProjectColumns(db: DbClient) {
+  await addColIfMissing(db, "projects", "enabled_modules_json", `TEXT NOT NULL DEFAULT '["design","execution","daily_log","quality_safety"]'`);
+  await addColIfMissing(db, "projects", "schedule_source", `TEXT NOT NULL DEFAULT 'Blank WBS'`);
+
+  const tables = [
+    "drawings",
+    "wbs_milestones",
+    "cost_items",
+    "change_orders",
+    "qaqc_ncrs",
+    "qaqc_inspections",
+    "hse_logs",
+    "daily_site_logs",
+    "rfi_requests",
+  ];
+  for (const tbl of tables) {
+    await addColIfMissing(db, tbl, "project_id", "INTEGER NOT NULL DEFAULT 1");
+  }
 }
 
 export async function seedV12Data(db: DbClient) {
@@ -226,35 +261,20 @@ export async function seedV12Data(db: DbClient) {
   }
 
   const p1Id = await db.insert(
-    `INSERT INTO projects (company_id, code, name, client, location, pm_name, start_date, planned_end_date, currency, status)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO projects (company_id, code, name, client, location, pm_name, start_date, planned_end_date, currency, enabled_modules_json, schedule_source, status)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       companyId,
-      "SP-TOWER-A",
-      "Horizon Commercial Towers (AB / CD / EF)",
+      "SAMPLE-01",
+      "Sample Project — Horizon Towers",
       "Horizon Properties Ltd.",
       "Mumbai BKC",
       "Anita Verma",
       "2025-04-01",
       "2027-03-31",
       "USD",
-      "Active",
-    ]
-  );
-
-  const p2Id = await db.insert(
-    `INSERT INTO projects (company_id, code, name, client, location, pm_name, start_date, planned_end_date, currency, status)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    [
-      companyId,
-      "SP-RES-02",
-      "Skyline Residential Phase 2",
-      "Skyline Infra Developers",
-      "Pune Baner",
-      "Rohan Desai",
-      "2025-09-15",
-      "2027-08-30",
-      "INR",
+      '["design","execution","daily_log","quality_safety"]',
+      "Primavera P6 XER",
       "Active",
     ]
   );
@@ -263,12 +283,6 @@ export async function seedV12Data(db: DbClient) {
     await db.insert(
       `INSERT INTO project_members (project_id, employee_id, project_role) VALUES (?, ?, ?)`,
       [p1Id, empIds[i], employees[i][5]]
-    );
-  }
-  for (let i = 0; i < 6; i++) {
-    await db.insert(
-      `INSERT INTO project_members (project_id, employee_id, project_role) VALUES (?, ?, ?)`,
-      [p2Id, empIds[i], employees[i][5]]
     );
   }
 

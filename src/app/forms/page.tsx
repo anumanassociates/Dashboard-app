@@ -45,7 +45,7 @@ const CATEGORIES = [
 ];
 
 export default function DynamicFormsPortalPage() {
-  const { user, refreshDashboard } = useApp();
+  const { user, activeProjectId, refreshDashboard } = useApp();
   const [forms, setForms] = useState<DynamicForm[]>([]);
   const [submissions, setSubmissions] = useState<FormSubmission[]>([]);
   const [activeCategory, setActiveCategory] = useState<string>("Project Forms");
@@ -64,7 +64,7 @@ export default function DynamicFormsPortalPage() {
   const [err, setErr] = useState<string | null>(null);
 
   const load = async () => {
-    const res = await fetch("/api/v12/forms?projectId=1");
+    const res = await fetch(`/api/v12/forms?projectId=${activeProjectId}`);
     if (res.ok) {
       const data = await res.json();
       setForms(data.forms ?? []);

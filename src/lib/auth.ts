@@ -25,6 +25,8 @@ export interface DemoUser {
 }
 
 export const ROLE_COOKIE_NAME = "cxo_demo_role";
+export const LOGIN_COOKIE_NAME = "cxo_logged_in";
+export const PROJECT_COOKIE_NAME = "cxo_project_id";
 
 export const DEMO_USERS: Record<Role, DemoUser> = {
   CXO: {
@@ -132,6 +134,26 @@ export async function getSessionUser(): Promise<DemoUser> {
     // Fallback when called outside request cookie scope
   }
   return DEMO_USERS.CXO;
+}
+
+export async function isLoggedIn(): Promise<boolean> {
+  try {
+    const cookieStore = await cookies();
+    return cookieStore.get(LOGIN_COOKIE_NAME)?.value === "1";
+  } catch {
+    return false;
+  }
+}
+
+export async function getActiveProjectId(): Promise<number> {
+  try {
+    const cookieStore = await cookies();
+    const val = Number(cookieStore.get(PROJECT_COOKIE_NAME)?.value);
+    if (Number.isFinite(val) && val > 0) return val;
+  } catch {
+    // Fallback
+  }
+  return 1;
 }
 
 export function canApprove(role: Role): boolean {
