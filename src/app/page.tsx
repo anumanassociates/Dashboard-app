@@ -86,6 +86,40 @@ export default function CxoCommandCenterPage() {
         ))}
       </div>
 
+      {/* PRD v1.2 Activity, PTW & Workforce KPI Strip */}
+      {dashboard?.v12 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link href="/wbs" className="rounded-xl bg-slate-900 text-white p-4 shadow-xs hover:bg-slate-800 transition">
+            <div className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">WBS Leaf Rollup Progress</div>
+            <div className="text-2xl font-bold mt-1">{dashboard.v12.wbsOverallPct}%</div>
+            <div className="text-xs text-slate-300 mt-1">
+              {dashboard.v12.completedWbsCount}/{dashboard.v12.totalLeafActivities} activities · {dashboard.v12.delayedWbsCount} delayed
+            </div>
+          </Link>
+          <Link href="/forms" className="rounded-xl bg-white border border-slate-200 p-4 shadow-xs hover:border-blue-300 transition">
+            <div className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Active Safety Permits (PTW)</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1">{dashboard.v12.activePermitsCount}</div>
+            <div className="text-xs text-slate-500 mt-1">
+              {dashboard.v12.pendingPermitsCount} pending Safety Head approval
+            </div>
+          </Link>
+          <Link href="/forms" className="rounded-xl bg-white border border-slate-200 p-4 shadow-xs hover:border-blue-300 transition">
+            <div className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Dynamic Form Submissions</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1">{dashboard.v12.approvedFormsCount}</div>
+            <div className="text-xs text-slate-500 mt-1">
+              {dashboard.v12.pendingFormsCount} awaiting role-based sign-off
+            </div>
+          </Link>
+          <Link href="/company" className="rounded-xl bg-white border border-slate-200 p-4 shadow-xs hover:border-blue-300 transition">
+            <div className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Company Staff &amp; Alerts</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1">{dashboard.v12.totalCompanyEmployees}</div>
+            <div className="text-xs text-slate-500 mt-1">
+              {dashboard.v12.overProgressCount > 0 ? `${dashboard.v12.overProgressCount} over-progress flags` : "No over-progress alerts"}
+            </div>
+          </Link>
+        </div>
+      )}
+
       {/* Charts Row: Cost vs EV S-Curve + Design Schedule Lookahead */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-xs">

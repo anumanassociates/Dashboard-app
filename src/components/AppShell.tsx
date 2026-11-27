@@ -17,6 +17,9 @@ import {
   FilePlus2,
   ShieldAlert,
   FileText,
+  Building2,
+  GitBranch,
+  FileCheck2,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import type { InputTabKey, Role } from "@/lib/auth";
@@ -199,6 +202,45 @@ function SidebarContent({ children }: { children: React.ReactNode }) {
               </div>
             </>
           )}
+
+          <div className="pt-3 mt-3 border-t border-slate-800/80 space-y-1">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2 py-1">
+              Platform v1.2 Engines
+            </div>
+            <Link
+              href="/company"
+              className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition ${
+                pathname === "/company"
+                  ? "bg-slate-800 text-white font-medium"
+                  : "text-slate-300 hover:bg-slate-900 hover:text-white"
+              }`}
+            >
+              <Building2 className="h-4 w-4 text-amber-400" />
+              <span>Company &amp; Projects</span>
+            </Link>
+            <Link
+              href="/wbs"
+              className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition ${
+                pathname === "/wbs"
+                  ? "bg-slate-800 text-white font-medium"
+                  : "text-slate-300 hover:bg-slate-900 hover:text-white"
+              }`}
+            >
+              <GitBranch className="h-4 w-4 text-emerald-400" />
+              <span>WBS &amp; Leaf Progress</span>
+            </Link>
+            <Link
+              href="/forms"
+              className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition ${
+                pathname === "/forms"
+                  ? "bg-slate-800 text-white font-medium"
+                  : "text-slate-300 hover:bg-slate-900 hover:text-white"
+              }`}
+            >
+              <FileCheck2 className="h-4 w-4 text-purple-400" />
+              <span>Dynamic Forms &amp; PTW</span>
+            </Link>
+          </div>
 
           <div className="pt-3 mt-3 border-t border-slate-800/80">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2 py-1">

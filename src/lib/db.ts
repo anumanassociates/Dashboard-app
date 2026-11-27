@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import initialDrawings from "./initial-drawings.json";
 import { initRfiSchema, seedRfiData } from "./rfi";
+import { initV12Schema, seedV12Data } from "./v12";
 
 export type ApprovalStatus = "Pending Approval" | "Approved" | "Changes Requested" | "Rejected";
 
@@ -582,8 +583,10 @@ async function createAndInitDb(): Promise<DbClient> {
 
   await initSchema(client);
   await initRfiSchema(client);
+  await initV12Schema(client);
   await seedDatabase(client);
   await seedRfiData(client);
+  await seedV12Data(client);
   return client;
 }
 

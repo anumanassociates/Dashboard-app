@@ -1,5 +1,6 @@
 import { getDb, type ApprovalStatus, type DbClient } from "./db";
 import { getRfiOverviewPayload } from "./rfi";
+import { getComputedWbsNodes } from "./v12";
 
 export interface DashboardFilters {
   building?: string;
@@ -85,6 +86,8 @@ export async function getPendingApprovalsCount(): Promise<number> {
     "qaqc_inspections",
     "hse_logs",
     "daily_site_logs",
+    "activity_progress",
+    "dynamic_form_submissions",
   ];
   let total = 0;
   for (const tbl of tables) {
@@ -547,9 +550,68 @@ export async function computeDashboardPayload(filters: DashboardFilters = {}) {
     return true;
   });
 
+  // PRD v1.2 Aggregations: Hierarchical WBS Rollup, Dynamic Forms / PTW, & Company Workforce
+  const wbsData = await getComputedWbsNodes(db, 1);
+  const rootWbs = wbsData.nodes.filter((n) => n.parent_id === null);
+  const leafActivities = wbsData.nodes.filter((n) => n.node_type === "Executable Activity");
+  const wbsOverallPct =
+    rootWbs.length > 0
+      ? Number((rootWbs.reduce((s, n) => s + n.completion_pct, 0) / rootWbs.length).toFixed(1))
+      : 0;
+  const delayedWbsCount = leafActivities.filter((n) => n.status === "Delayed").length;
+  const completedWbsCount = leafActivities.filter((n) => n.completion_pct >= 100).length;
+  const overProgressRow = await db.queryOne<{ cnt: number | string }>(
+    "SELECT COUNT(*) AS cnt FROM activity_progress WHERE is_over_progress = 1"
+  );
+  const overProgressCount = Number(overProgressRow?.cnt || 0);
+
+  const formSubmissions = await db.query<{
+    category: string;
+    form_name: string;
+    approval_status: string;
+  }>("SELECT category, form_name, approval_status FROM dynamic_form_submissions");
+
+  const activePermitsCount = formSubmissions.filter(
+    (s) => s.form_name.includes("PERMIT") && s.approval_status === "Approved"
+  ).length;
+  const pendingPermitsCount = formSubmissions.filter(
+    (s) => s.form_name.includes("PERMIT") && s.approval_status === "Pending Approval"
+  ).length;
+  const approvedFormsCount = formSubmissions.filter((s) => s.approval_status === "Approved").length;
+  const pendingFormsCount = formSubmissions.filter((s) => s.approval_status === "Pending Approval").length;
+
+  const empRow = await db.queryOne<{ cnt: number | string }>(
+    "SELECT COUNT(*) AS cnt FROM company_employees WHERE status = 'Active'"
+  );
+  const totalCompanyEmployees = Number(empRow?.cnt || 0);
+  const activeProject = await db.queryOne<Record<string, unknown>>(
+    "SELECT * FROM projects WHERE id = 1"
+  );
+
+  // Enrich healthCards with PRD v1.2 Activity, PTW, and Employee KPIs
+  healthCards[0].subtext = `WBS ${wbsOverallPct}% (${completedWbsCount}/${leafActivities.length} acts · ${delayedWbsCount} delayed)`;
+  healthCards[3].subtext = `${openNcrCount} Open NCRs · ${approvedFormsCount} forms approved`;
+  healthCards[4].subtext = `${(totalManHours / 1000).toFixed(0)}k safe hrs · ${activePermitsCount} active PTWs`;
+  healthCards[5].subtext = `Equip uptime ${equipmentUptimeAvg}% · ${totalCompanyEmployees} staff`;
+
   return {
     generatedAt: new Date().toISOString(),
     pendingApprovalsCount: await getPendingApprovalsCount(),
+    v12: {
+      activeProject,
+      wbsOverallPct,
+      totalLeafActivities: leafActivities.length,
+      completedWbsCount,
+      delayedWbsCount,
+      overProgressCount,
+      activeScheduleVersion: wbsData.versions.find((v) => Number(v.id) === wbsData.activeVersionId) ?? null,
+      wbsSummaryNodes: wbsData.nodes.slice(0, 20),
+      activePermitsCount,
+      pendingPermitsCount,
+      approvedFormsCount,
+      pendingFormsCount,
+      totalCompanyEmployees,
+    },
     filterOptions: {
       ...lookups,
       BUILDING: buildings,
